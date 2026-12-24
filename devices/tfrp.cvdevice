@@ -1,0 +1,4 @@
+CVDEVICE 1 "Thrustmaster T.Flight Rudder Pedals (TFRP)" 0 0 1 4 8
+axis 1 0 0 1 48 16 0 65535
+axis 1 1 0 1 49 16 0 65535
+axis 1 2 0 1 53 16 0 65535

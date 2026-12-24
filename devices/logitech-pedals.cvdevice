@@ -1,0 +1,4 @@
+CVDEVICE 1 "Logitech Pro Flight Rudder Pedals" 0 0 1 4 8
+axis 1 0 0 1 53 16 -32768 32767
+axis 1 1 0 1 48 10 0 1023
+axis 1 2 0 1 49 10 0 1023

@@ -1,0 +1,209 @@
+// Copyright (C) 2026 SideQuestMentality
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include <windows.h>
+#include <commctrl.h>
+
+101 DIALOGEX 0, 0, 402, 396
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sim Control Overlay  -  Appearance"
+FONT 10, "Segoe UI"
+BEGIN
+    CTEXT "LEFT PANEL", -1, 108, 6, 132, 13
+    CTEXT "RIGHT PANEL", -1, 254, 6, 132, 13
+    LTEXT "Theme", -1, 14, 26, 88, 14
+    COMBOBOX 230, 108, 22, 132, 99, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    COMBOBOX 330, 254, 22, 132, 99, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT "Accent", -1, 14, 52, 88, 14
+    CONTROL "", 200, "Button", BS_OWNERDRAW | WS_TABSTOP, 108, 48, 132, 20
+    CONTROL "", 300, "Button", BS_OWNERDRAW | WS_TABSTOP, 254, 48, 132, 20
+    LTEXT "Grid and rings", -1, 14, 76, 88, 14
+    CONTROL "", 201, "Button", BS_OWNERDRAW | WS_TABSTOP, 108, 72, 132, 20
+    CONTROL "", 301, "Button", BS_OWNERDRAW | WS_TABSTOP, 254, 72, 132, 20
+    LTEXT "Label text", -1, 14, 100, 88, 14
+    CONTROL "", 202, "Button", BS_OWNERDRAW | WS_TABSTOP, 108, 96, 132, 20
+    CONTROL "", 302, "Button", BS_OWNERDRAW | WS_TABSTOP, 254, 96, 132, 20
+    LTEXT "Line thickness", -1, 14, 127, 88, 14
+    CONTROL "", 203, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 108, 123, 96, 19
+    RTEXT "", 205, 204, 127, 36, 14
+    CONTROL "", 303, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 254, 123, 96, 19
+    RTEXT "", 305, 350, 127, 36, 14
+    LTEXT "Indicator size", -1, 14, 149, 88, 14
+    CONTROL "", 204, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 108, 145, 96, 19
+    RTEXT "", 206, 204, 149, 36, 14
+    CONTROL "", 304, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 254, 145, 96, 19
+    RTEXT "", 306, 350, 149, 36, 14
+    LTEXT "Stick title", -1, 14, 173, 88, 14
+    EDITTEXT 210, 108, 170, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 310, 254, 170, 132, 17, ES_AUTOHSCROLL
+    LTEXT "POV hat", -1, 14, 193, 88, 14
+    EDITTEXT 211, 108, 190, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 311, 254, 190, 132, 17, ES_AUTOHSCROLL
+    LTEXT "Mini-stick", -1, 14, 213, 88, 14
+    EDITTEXT 212, 108, 210, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 312, 254, 210, 132, 17, ES_AUTOHSCROLL
+    LTEXT "Throttle", -1, 14, 233, 88, 14
+    EDITTEXT 213, 108, 230, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 313, 254, 230, 132, 17, ES_AUTOHSCROLL
+    LTEXT "Twist", -1, 14, 253, 88, 14
+    EDITTEXT 214, 108, 250, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 314, 254, 250, 132, 17, ES_AUTOHSCROLL
+    LTEXT "Buttons", -1, 14, 273, 88, 14
+    EDITTEXT 215, 108, 270, 132, 17, ES_AUTOHSCROLL
+    EDITTEXT 315, 254, 270, 132, 17, ES_AUTOHSCROLL
+    LTEXT "Background", -1, 14, 293, 91, 12
+    LTEXT "transparency", -1, 14, 305, 91, 12
+    CONTROL "", 240, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 108, 292, 96, 19
+    RTEXT "", 241, 204, 295, 36, 14
+    CONTROL "", 340, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 254, 292, 96, 19
+    RTEXT "", 341, 350, 295, 36, 14
+    LTEXT "OBS overlay", -1, 14, 319, 90, 14
+    CONTROL "Show device name", 242, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 108, 317, 140, 16
+    CONTROL "Show device name", 342, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 254, 317, 140, 16
+    PUSHBUTTON "Reset left", 220, 108, 336, 132, 19
+    PUSHBUTTON "Reset right", 320, 254, 336, 132, 19
+    LTEXT "Clear a label to hide it.", -1, 14, 371, 175, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 232, 366, 72, 21
+    DEFPUSHBUTTON "Save", IDOK, 314, 366, 72, 21
+END
+
+
+102 DIALOGEX 0, 0, 468, 389
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sim Control Overlay - Calibration"
+FONT 10, "Segoe UI"
+BEGIN
+    COMBOBOX 400, 12, 10, 219, 72, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    RTEXT "", 401, 240, 13, 215, 16
+    CONTROL "OVERLAY ONLY   |   Windows, game inputs and VKB settings stay unchanged.", 416, "Static", SS_OWNERDRAW, 13, 33, 441, 23
+    CONTROL "", 402, "Static", SS_OWNERDRAW, 13, 58, 441, 45
+    PUSHBUTTON "Start calibration", 403, 14, 108, 124, 21
+    PUSHBUTTON "Cancel sweep", 404, 145, 108, 100, 21
+    RTEXT "", 405, 250, 112, 204, 16
+    LTEXT "AXIS", -1, 14, 145, 62, 13
+    LTEXT "RAW INPUT", -1, 85, 145, 170, 13
+    LTEXT "ADJUSTED", -1, 275, 145, 165, 13
+    CONTROL "", 406, "Static", SS_OWNERDRAW | SS_NOTIFY, 12, 159, 443, 110
+    COMBOBOX 407, 13, 279, 115, 132, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Invert axis", 408, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 148, 281, 88, 15
+    PUSHBUTTON "Reset axis", 409, 362, 277, 92, 20
+    LTEXT "Inner dead zone", -1, 14, 306, 125, 13
+    LTEXT "Outer dead zone", -1, 163, 306, 125, 13
+    LTEXT "Response curve", -1, 311, 306, 118, 13
+    CONTROL "", 410, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 11, 321, 103, 19
+    CONTROL "", 411, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 160, 321, 103, 19
+    CONTROL "", 412, "msctls_trackbar32", TBS_NOTICKS | WS_TABSTOP, 308, 321, 103, 19
+    RTEXT "", 413, 115, 323, 33, 14
+    RTEXT "", 414, 264, 323, 33, 14
+    RTEXT "", 415, 412, 323, 42, 14
+    LTEXT "Preview is live in OBS. Cancel to undo edits.", -1, 14, 358, 260, 18
+    PUSHBUTTON "Cancel", IDCANCEL, 284, 354, 80, 22
+    DEFPUSHBUTTON "Save", IDOK, 374, 354, 80, 22
+END
+
+103 DIALOGEX 0, 0, 372, 271
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sim Control Overlay - Profiles"
+FONT 10, "Segoe UI"
+BEGIN
+    LTEXT "LOCAL PROFILES", -1, 14, 11, 342, 14
+    COMBOBOX 500, 14, 30, 167, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    DEFPUSHBUTTON "Load", IDOK, 189, 29, 80, 21
+    PUSHBUTTON "Delete...", 504, 277, 29, 81, 21
+    LTEXT "New name for a copy, rename or import", -1, 14, 62, 334, 14
+    EDITTEXT 501, 14, 80, 167, 20, ES_AUTOHSCROLL
+    PUSHBUTTON "Duplicate", 502, 189, 79, 80, 21
+    PUSHBUTTON "Rename", 503, 277, 79, 81, 21
+    LTEXT "Duplicate and Rename use the selected profile. Default is protected.", -1, 14, 108, 340, 29
+    LTEXT "", 507, 14, 142, 342, 15
+    PUSHBUTTON "Export active...", 505, 14, 162, 166, 21
+    PUSHBUTTON "Import as new...", 506, 189, 162, 169, 21
+    LTEXT "Share layout, themes and mappings. Import keeps your active device assignments and calibration. Use a unique new name.", -1, 14, 191, 342, 38
+    PUSHBUTTON "Close", IDCANCEL, 277, 237, 81, 21
+END
+
+104 DIALOGEX 0, 0, 632, 379
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sim Control Overlay - Mapping"
+FONT 10, "Segoe UI"
+BEGIN
+    COMBOBOX 600, 12, 10, 254, 70, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    RTEXT "", 601, 277, 12, 342, 14
+    CONTROL "", 602, "Static", SS_OWNERDRAW, 12, 34, 608, 26
+
+    LTEXT "AFTER RELEASE", -1, 13, 69, 105, 14
+    LTEXT "", 640, 122, 69, 495, 14
+    COMBOBOX 620, 12, 85, 103, 86, CBS_DROPDOWNLIST | WS_TABSTOP
+    COMBOBOX 621, 121, 85, 125, 119, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    EDITTEXT 622, 252, 85, 52, 18, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT "ms", -1, 309, 88, 21, 13
+    CONTROL "Clear custom delays", 623, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 332, 86, 125, 16
+    PUSHBUTTON "Apply default", 624, 462, 84, 85, 20
+    PUSHBUTTON "Use global", 625, 552, 84, 68, 20
+
+    LTEXT "Search", -1, 12, 120, 44, 14
+    EDITTEXT 626, 57, 117, 202, 18, ES_AUTOHSCROLL
+    CONTROL "Show all inputs", 627, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 270, 118, 108, 16
+    CONTROL "", 603, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 12, 140, 377, 133
+    LTEXT "Ctrl or Shift to select multiple rows. Ctrl+A selects all visible rows.", 628, 12, 278, 377, 15
+    LTEXT "SELECTED INPUTS    /    AFTER RELEASE", 629, 12, 300, 377, 14
+    COMBOBOX 630, 12, 316, 119, 120, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    EDITTEXT 631, 136, 316, 45, 18, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT "ms", -1, 186, 319, 20, 14
+    PUSHBUTTON "Apply to selected", 632, 207, 315, 98, 21
+    PUSHBUTTON "Use default", 633, 310, 315, 79, 21
+
+    LTEXT "INPUT", -1, 402, 118, 150, 14
+    COMBOBOX 604, 402, 134, 105, 146, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    PUSHBUTTON "Press to bind", 605, 512, 133, 108, 20
+    LTEXT "Action label", -1, 402, 162, 110, 14
+    LTEXT "Icon", -1, 532, 162, 84, 14
+    EDITTEXT 606, 402, 177, 123, 18, ES_AUTOHSCROLL
+    COMBOBOX 610, 532, 177, 88, 115, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT "Display mode", -1, 402, 203, 113, 14
+    LTEXT "Modifier", -1, 532, 203, 85, 14
+    COMBOBOX 607, 402, 218, 123, 92, CBS_DROPDOWNLIST | WS_TABSTOP
+    COMBOBOX 609, 532, 218, 88, 125, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    LTEXT "After release (ms)", 612, 402, 247, 135, 15
+    EDITTEXT 611, 548, 244, 72, 18, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL "Use default", 613, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 402, 267, 210, 17
+    PUSHBUTTON "Remove", 608, 402, 291, 89, 21
+    DEFPUSHBUTTON "Save mapping", IDOK, 498, 291, 122, 21
+    LTEXT "Delays apply to hold actions only. Quick button taps stay visible for at least 90 ms from the press.", -1, 12, 350, 500, 25
+    PUSHBUTTON "Close", IDCANCEL, 534, 348, 86, 21
+END
+105 DIALOGEX 0, 0, 408, 335
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Sim Control Overlay - Panel layout"
+FONT 10, "Segoe UI"
+BEGIN
+    LTEXT "PANEL", -1, 14, 10, 83, 14
+    LTEXT "LAYOUT", -1, 112, 10, 278, 14
+    COMBOBOX 700, 14, 26, 90, 70, CBS_DROPDOWNLIST | WS_TABSTOP
+    COMBOBOX 701, 112, 26, 282, 190, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "", 702, "Static", SS_OWNERDRAW, 14, 54, 380, 32
+    LTEXT "CONTROL", -1, 14, 98, 84, 14
+    LTEXT "LIVE AXIS", -1, 112, 98, 195, 14
+    LTEXT "INVERT", -1, 337, 98, 55, 14
+    LTEXT "", 710, 14, 117, 90, 14
+    COMBOBOX 720, 112, 114, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 730, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 115, 55, 15
+    LTEXT "", 711, 14, 140, 90, 14
+    COMBOBOX 721, 112, 137, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 731, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 138, 55, 15
+    LTEXT "", 712, 14, 163, 90, 14
+    COMBOBOX 722, 112, 160, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 732, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 161, 55, 15
+    LTEXT "", 713, 14, 186, 90, 14
+    COMBOBOX 723, 112, 183, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 733, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 184, 55, 15
+    LTEXT "", 714, 14, 209, 90, 14
+    COMBOBOX 724, 112, 206, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 734, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 207, 55, 15
+    LTEXT "", 715, 14, 232, 90, 14
+    COMBOBOX 725, 112, 229, 205, 105, CBS_DROPDOWNLIST | WS_TABSTOP | WS_VSCROLL
+    CONTROL "Flip", 735, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 337, 230, 55, 15
+    LTEXT "Try demo sends simulated movement to this panel in OBS. End demo restores your live view. Save live uses your assigned device and raw axis ranges.", -1, 14, 257, 382, 40
+    PUSHBUTTON "Cancel", IDCANCEL, 14, 302, 93, 22
+    PUSHBUTTON "Try demo", 703, 177, 302, 100, 22
+    DEFPUSHBUTTON "Save live", IDOK, 285, 302, 109, 22
+END
